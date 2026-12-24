@@ -68,11 +68,7 @@ def group(rows):
         if (
             title
             or not current
-            or (
-                len(text) > 100
-                and SIGNAL.search(text)
-                and not re.match(r"(?i)^(а |ещ[её]|тогда|если|но |плюс|у нас)", text)
-            )
+            or not re.match(r"(?i)^(а |ещ[её]|тогда|если|но |плюс|у нас)", text)
         ):
             title = title or snippet(text, 60).strip(". ")
             if not title:

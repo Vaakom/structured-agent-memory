@@ -33,3 +33,13 @@ For two computers, share the notes and run a separate task with local state on e
 ## Privacy and tests
 
 SAM filters known framework messages and masks common credential formats. Free text, filenames and links can still contain sensitive information. Keep generated content outside the source checkout. Test with synthetic fixtures using `python -B -m unittest -v test_archive`.
+
+## Exclusion and local removal
+
+Start a user message with “Не сохраняй этот чат”, “Не сохраняй эту переписку” or “Do not save this chat” to stop new imports for that thread on this machine. A scan checks the whole changed log before publishing. The marker survives moving the log to archived sessions. The recent buffer for this ID is removed. Existing notes and backups stay until explicitly removed. Unchanged old sessions are not rescanned on upgrade.
+
+Removing a generated note suppresses regeneration at its tracked path. For explicit removal, review the thread UUID and run `python -B sam.py --root $notes --state $state --forget-thread UUID` using the same root and local state as the collector. This excludes the UUID, removes local recent data, verified generated notes and backup versions, and requests an index refresh. Modified notes are protected and reported by count. Repeat on other machines. Refresh external indexes separately. The command cannot erase Codex originals, untracked copies, independently authored records or remote backups. Keep the local state secure. Losing it also loses exclusions and ownership checks.
+
+## Experimental structured memory
+
+See [SAM/1](SAM-1.md) for the manual review and retrieval CLI. Collection never grants approval. Run all tests from this directory on Windows with Python 3.12 using `python -B -m unittest discover -v`. Run the synthetic retrieval checks with `python -B evaluate.py`. No package install is required.
